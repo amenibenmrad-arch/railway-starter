@@ -6,7 +6,10 @@ const PORT = 3000;
 
 // Autoriser toutes les origines (pour dev)
 app.use(cors());
-app.use(cors({ origin: 'http://localhost:3000' })); 
+const allowedOrigins = [
+  'http://localhost:3000',       // dev local
+  'https://test2025.fyi/'        // ton nouveau domaine
+];
 app.get('/', (req, res) => {
   res.send('Bonjour depuis Express 🚀');
 });
